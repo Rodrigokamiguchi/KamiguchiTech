@@ -1,5 +1,3 @@
-<img width="1500" height="997" alt="image" src="https://github.com/user-attachments/assets/68631a34-1cb5-4061-8ac8-10f72b740430" /># Kamiguchi Tech Manager
-
 **Desktop Management System for Computer Repair and Technical Support Services**
 
 <h1 align="center">Kamiguchi Tech Manager</h1>
