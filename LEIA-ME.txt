@@ -1,0 +1,24 @@
+Kamiguchi Tech Manager — versão integrada 0.3 (pré-validação)
+Extraia em uma pasta nova. Feche a versão anterior e copie a pasta database em %LOCALAPPDATA%\KamiguchiTechManager antes de iniciar.
+No PowerShell, na pasta do projeto:
+py -m venv .venv
+Set-ExecutionPolicy -Scope Process RemoteSigned
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python main.py
+As tabelas novas são criadas automaticamente, sem apagar as existentes.
+Financeiro: selecione OS, informe valores, salve orçamento; aprovação congela orçamento. Abatimento manual limitado ao diagnóstico e mão de obra. Registre pagamentos, despesas e reembolsos separadamente. Resultado de caixa não é lucro contábil. Não há revisão de orçamento aprovado nem integração automática de catálogo ou bloqueio por pagamento.
+Backup: escolha arquivo novo e senha de 12 caracteres ou mais. Pasta OneDrive sincronizada é opcional; não há API de nuvem. Para restaurar, extraia em arquivo novo, feche o aplicativo, guarde cópia do banco e seus arquivos auxiliares antes de substituir o banco. Não misture arquivos WAL/SHM de bancos diferentes. Banco ativo não criptografado; proteja a conta Windows e o disco. CPF criptografado ainda não implementado.
+Distribuição: execute .\build_windows.ps1; depois compile installer.iss no Inno Setup. Não há executável pré-compilado.
+Validação: sintaxe e três testes unitários aprovados; interface, PDFs, Excel, backup e instalador ainda precisam de testes integrados no Windows.
+
+Versão 0.3: logotipo e ícone em assets; PDFs com identificação do cliente e empresa.
+Preencha telefone, e-mail, endereço e CPF/CNPJ da empresa em Configurações.
+O logotipo original contém a expressão Kamiguchi Técnica; o nome comercial textual é Kamiguchi Tech.
+
+Versão 0.3.1: relatório completo por OS, incluindo histórico de status, orçamento e pagamentos. Custos internos e motivos internos de alteração de status não são exibidos.
+
+Versão 0.3.2: protocolo derivado da data de criação e ID da OS, sem migração do banco. Pesquisa por prefixo KTECH e exibição nos quatro PDFs.
+
+Versão 0.3.3: painel original com indicadores reais, receita líquida mensal e cinco OS recentes. Sem alteração do banco.
